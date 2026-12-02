@@ -1,0 +1,13 @@
+{
+  "name": "renforcement-musculaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA de musculation : banque d'exercices animés, séances, plans progressifs, minuteur guidé.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080",
+    "catalogue": "node tools/gen-catalogue.mjs"
+  },
+  "license": "MIT"
+}

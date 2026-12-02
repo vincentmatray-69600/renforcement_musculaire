@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie des poses</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { padding: 12px; }
+  .row { display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .row h3 { width: 150px; font-size: 12px; margin: 0; }
+  .row .cell { width: 120px; height: 120px; background: var(--surface); border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Galerie des poses-clés</h1>
+<p>Outil de vérification : chaque ligne montre les images-clés d'une animation puis l'animation en boucle.</p>
+<div id="g"></div>
+<script type="module">
+  import { ANIMS } from '../js/data/anims.js';
+  import { createAnimation } from '../js/anim.js';
+  const g = document.getElementById('g');
+  const only = new URLSearchParams(location.search).get('only');
+  for (const [id, anim] of Object.entries(ANIMS)) {
+    if (only && !only.split(',').includes(id)) continue;
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<h3>${id}</h3>`;
+    anim.frames.forEach((_, k) => {
+      const c = document.createElement('div');
+      c.className = 'cell';
+      row.appendChild(c);
+      createAnimation(c, anim, { still: true, frame: k });
+    });
+    const live = document.createElement('div');
+    live.className = 'cell';
+    row.appendChild(live);
+    createAnimation(live, anim, {});
+    g.appendChild(row);
+  }
+</script>
+</body>
+</html>
